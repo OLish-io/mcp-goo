@@ -1,0 +1,5 @@
+{
+  "name": "MCP C&amp;C - Server Command Center",
+  "description": "A hyper-advanced, fully customizable Command & Control (C&C) interface for MCP server management. Designed as an IDE for server administration, providing comprehensive tools for managing tools, APIs, and core server resources with maximum efficiency and absolute control.",
+  "requestFramePermissions": []
+}
