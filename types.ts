@@ -1,3 +1,4 @@
+
 // FIX: Import ComponentType from react to resolve missing React namespace error.
 import type { ComponentType } from 'react';
 
@@ -8,6 +9,7 @@ export enum ViewId {
   SECURITY = 'SECURITY',
   GIT = 'GIT',
   SETTINGS = 'SETTINGS',
+  AI_CHAT = 'AI_CHAT',
 }
 
 export interface ActivityBarItem {
@@ -24,7 +26,7 @@ export interface TreeItem {
   children?: TreeItem[];
 }
 
-export type TabType = 'dashboard' | 'tool' | 'api' | 'security' | 'settings' | 'welcome';
+export type TabType = 'dashboard' | 'tool' | 'api' | 'security' | 'settings' | 'welcome' | 'ai-chat';
 
 export interface Tab {
   id: string;

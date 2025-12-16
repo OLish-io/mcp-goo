@@ -1,3 +1,4 @@
+
 import React, { useState, useCallback, useEffect } from 'react';
 // FIX: Error on line 102: Cannot find name 'Log'. Add Log to imports.
 import { ViewId, Tab, TreeItem, Command, Log } from './types';
@@ -8,9 +9,10 @@ import { ToolEditorView } from './components/views/ToolEditorView';
 import { ApiTesterView } from './components/views/ApiTesterView';
 import { SecurityView } from './components/views/SecurityView';
 import { SettingsView } from './components/views/SettingsView';
+import { AIChatView } from './components/views/AIChatView';
 import { CommandPalette } from './components/CommandPalette';
 import { Header } from './components/Header';
-import { Terminal, List, X, Wrench, CloudCog, Shield, Settings, LayoutDashboard } from './components/Icons';
+import { Terminal, List, X, Wrench, CloudCog, Shield, Settings, LayoutDashboard, Sparkles } from './components/Icons';
 
 // --- Reusable Components defined outside App to prevent re-renders ---
 
@@ -59,6 +61,8 @@ const MainWorkspace: React.FC<{ tabs: Tab[]; activeTabId: string | null; onSelec
         return <SecurityView />;
       case 'settings':
         return <SettingsView />;
+      case 'ai-chat':
+        return <AIChatView />;
       default:
         return <div className="p-6">Content for {activeTab.title}</div>;
     }
@@ -197,6 +201,7 @@ export default function App() {
         if (item.id === 'dashboard') newTab = { id: 'dashboard', title: 'Dashboard', type: 'dashboard' };
         if (item.id === 'users') newTab = { id: 'users', title: 'User Management', type: 'security' };
         if (item.id === 'general-settings') newTab = { id: 'settings', title: 'Settings', type: 'settings' };
+        if (item.id === 'new-chat') newTab = { id: `chat-${Date.now()}`, title: 'AI Assistant', type: 'ai-chat' };
         break;
     }
 
@@ -237,6 +242,7 @@ export default function App() {
     { id: 'view_dashboard', title: 'View Dashboard', action: () => handleSelectItem({ id: 'dashboard', name: 'Dashboard', type: 'file' }), category: 'Monitoring', icon: LayoutDashboard },
     { id: 'manage_users', title: 'Manage Users', action: () => handleSelectItem({ id: 'users', name: 'User Management', type: 'file' }), category: 'Security', icon: Shield },
     { id: 'open_settings', title: 'Open Settings', action: () => handleSelectItem({ id: 'general-settings', name: 'Settings', type: 'file' }), category: 'Settings', icon: Settings },
+    { id: 'open_chat', title: 'New AI Chat', action: () => handleSelectItem({ id: 'new-chat', name: 'New Chat', type: 'file' }), category: 'AI', icon: Sparkles },
   ] as Command[];
   
   useEffect(() => {

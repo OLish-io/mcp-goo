@@ -1,7 +1,7 @@
 
 // FIX: Error on line 66: Cannot find name 'Tab'. Add Tab to imports.
 import { ViewId, ActivityBarItem, TreeItem, Log, User, ApiEndpoint, Tool, Tab } from './types';
-import { LayoutDashboard, Wrench, CloudCog, Shield, GitCommitHorizontal, Settings } from './components/Icons';
+import { LayoutDashboard, Wrench, CloudCog, Shield, GitCommitHorizontal, Settings, Sparkles } from './components/Icons';
 
 export const ACTIVITY_BAR_ITEMS: ActivityBarItem[] = [
   { id: ViewId.MONITOR, label: 'Monitor', icon: LayoutDashboard },
@@ -9,6 +9,7 @@ export const ACTIVITY_BAR_ITEMS: ActivityBarItem[] = [
   { id: ViewId.API, label: 'API Endpoints', icon: CloudCog },
   { id: ViewId.SECURITY, label: 'Security', icon: Shield },
   { id: ViewId.GIT, label: 'Git Control', icon: GitCommitHorizontal },
+  { id: ViewId.AI_CHAT, label: 'AI Assistant', icon: Sparkles },
   { id: ViewId.SETTINGS, label: 'Settings', icon: Settings },
 ];
 
@@ -41,6 +42,9 @@ export const SIDE_PANEL_TREE: Record<ViewId, TreeItem> = {
       { id: 'git-changes', name: 'Changes (12)', type: 'file'},
       { id: 'git-staged', name: 'Staged (3)', type: 'file'},
       { id: 'git-history', name: 'History', type: 'file'}
+  ]},
+  [ViewId.AI_CHAT]: { id: 'ai-root', name: 'AI Assistant', type: 'folder', children: [
+      { id: 'new-chat', name: 'New Chat', type: 'file' }
   ]},
   [ViewId.SETTINGS]: { id: 'settings-root', name: 'Settings', type: 'folder', children: [
     { id: 'general-settings', name: 'General', type: 'file' },
